@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hehehehehe</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        .hidden { display: none; }
+        h1 { color: #1a73e8; }
+        p { color: #5f6368; line-height: 1.6; }
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #1557b0; transform: scale(1.05); }
+        #prank-screen { background: black; color: #00ff00; }
+        #prank-screen h1 { color: #ff0000; }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="card">
+        <h1>Hello</h1>
+        <p>I Have Something For You</strong>. A Mystery Gift Is Waiting For You</p>
+        <button onclick="nextPage(2)">Click Here</button>
+    </div>
+
+    <div id="page2" class="card hidden">
+        <h1>Verify Identity</h1>
+        <p>To Prevent Chudail's From Claiming Gift, Please Complete The Quick Human Verification.</p>
+        <button onclick="nextPage(3)">I'm A Human</button>
+    </div>
+
+    <div id="page3" class="card hidden">
+        <h1>Processing...</h1>
+        <p>Connecting To Secure Gift Server. Please Do Not Refresh.</p>
+        <div class="loader"></div>
+    </div>
+
+    <div id="page4" class="card hidden">
+        <h1>Ready to Proceed?</h1>
+        <p>Your Unique Gift Is Ready. Are You Ready To See What You Won?</p>
+        <button onclick="nextPage(5)">REVEAL NOW</button>
+    </div>
+
+    <div id="page5" class="card hidden" style="background: black;">
+        <h1 style="color: #ff3e3e;">Lalalalalalalaaaaaa</h1>
+        <p style="color: #0b185e;">You Said That You Are Human But You Are Actually A Chudail.<br>Sorry You Are Not Eligible For Gift.</p>
+        <img src="Hehehe.jpg" alt="Rickroll" style="width: 100%; border-radius: 10px;">
+        <button style="background: #333;" onclick="location.reload()">Byeee</button>
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            // Hide all pages
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('page' + i).classList.add('hidden');
+            }
+            
+            // Show the current page
+            const currentPage = document.getElementById('page' + pageNumber);
+            currentPage.classList.remove('hidden');
+
+            // Special logic for the loading page (Page 3)
+            if (pageNumber === 3) {
+                setTimeout(() => {
+                    nextPage(4);
+                }, 3000); // 3-second fake loading time
+            }
+        }
+    </script>
+
+</body>
+</html>
